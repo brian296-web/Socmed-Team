@@ -31,8 +31,9 @@
     /* Rhythm */
     --nav: 72px;
     --gut: 80px;
-    --padt: 120px;
-    --padb: 72px;
+    /* Section padding shrinks on short screens so each section still fits one screen */
+    --padt: clamp(80px, 12svh, 120px);
+    --padb: clamp(40px, 7svh, 72px);
     --col-gap: 24px;
     --r-lg: 20px;
     --r-md: 12px;
@@ -52,7 +53,7 @@
   p { margin: 0; text-wrap: pretty; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
   /* Type scale (1440 / 390): h1 72/38, h2 48/30, lead and list 20/18, body 16, small 14, label 13 */
   h1, h2 { margin: 0; font-family: var(--display); font-weight: 700; text-wrap: balance; }
-  h2 { font-size: 38px; line-height: 1.18; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(26px, 1rem + 1.35vw, 38px); line-height: 1.18; letter-spacing: -0.01em; }
   .muted { color: var(--ink-3); }
   ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
@@ -90,13 +91,14 @@
   .hero > .wrap { align-items: center; }
   .hero h1 { font-size: clamp(30px, calc((100vw - 184px) / 26), 47px); line-height: 1.12; letter-spacing: -0.015em; }
   .hero h1 .muted { display: block; }
-  .hero .lede { margin-top: 24px; font-size: 20px; line-height: 30px; color: var(--ink-2); max-width: 30rem; }
+  .hero .lede { margin-top: 24px; font-size: clamp(17px, 0.9rem + 0.3vw, 19px); line-height: 1.6; color: var(--ink-2); max-width: 30rem; }
   .hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 40px; }
   .enter { animation: enter 520ms var(--ease) both; }
   .enter.d2 { animation-delay: 80ms; }
   @keyframes enter { from { opacity: 0; transform: translateY(10px); } }
 
-  .window { margin: 0; background: var(--night); border: 1px solid var(--night-line); border-radius: var(--r-lg); padding: 4px; }
+  /* The office window never grows taller than the screen leaves room for */
+  .window { margin: 0; justify-self: end; width: 100%; max-width: calc((100svh - var(--nav) - 140px) * 1.52 + 8px); background: var(--night); border: 1px solid var(--night-line); border-radius: var(--r-lg); padding: 4px; }
   .window-bar { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; color: var(--on-night-2); font: 400 13px/16px var(--text); }
   .window-bar .lights { display: flex; gap: 6px; }
   .window-bar .lights i { width: 10px; height: 10px; border-radius: 50%; background: var(--night-line); }
@@ -107,20 +109,21 @@
   .window video { width: 100%; aspect-ratio: 1280 / 842; object-fit: cover; border-radius: calc(var(--r-lg) - 4px); background: #080712; }
 
   /* What I do: text left, tour video right */
-  .duties { list-style: none; margin: 48px 0 0; padding: 0; border-top: 1px solid var(--line); }
-  .duties li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 20px; line-height: 28px; }
+  .duties { list-style: none; margin: clamp(24px, 4svh, 40px) 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .duties li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: clamp(10px, 1.6svh, 14px) 0; border-bottom: 1px solid var(--line); font-size: clamp(16px, 0.85rem + 0.25vw, 18px); line-height: 1.5; }
   .duties span { font: 400 13px/1 var(--text); color: var(--ink-3); white-space: nowrap; }
-  .phone { margin: 0; justify-self: end; width: 340px; }
+  /* The tour phone is sized from the screen height so it never runs past the bottom */
+  .phone { margin: 0; justify-self: end; width: clamp(220px, calc((100svh - var(--padt) - var(--padb) - 64px) * 9 / 16 + 20px), 320px); }
   .phone-frame { background: var(--night); border-radius: 40px; padding: 10px; }
   .phone video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 30px; background: #000; }
   .phone figcaption { margin-top: 12px; text-align: center; font: 400 13px/20px var(--text); color: var(--ink-3); }
 
   /* Closing and footer are one section */
   .closing { height: auto; display: flex; flex-direction: column; padding-bottom: 40px; }
-  .closing .lead { margin-top: 24px; font-size: 20px; line-height: 30px; color: var(--ink-2); max-width: 30rem; }
+  .closing .lead { margin-top: 24px; font-size: clamp(17px, 0.9rem + 0.3vw, 19px); line-height: 1.6; color: var(--ink-2); max-width: 30rem; }
   .closing .btn { margin-top: 40px; }
   .facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .facts li { padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 20px; line-height: 30px; color: var(--ink-2); }
+  .facts li { padding: 18px 0; border-bottom: 1px solid var(--line); font-size: clamp(16px, 0.85rem + 0.25vw, 18px); line-height: 1.6; color: var(--ink-2); }
   .facts b { color: var(--ink); font-weight: 600; }
   .legal { margin-top: 128px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 400 13px/20px var(--text); color: var(--ink-3); }
 
@@ -130,6 +133,7 @@
     .hero { padding: calc(var(--nav) + 64px) 0 var(--padb); }
     .hero h1 { font-size: clamp(28px, calc((100vw - 160px) / 13.2), 47px); }
     .left, .right { grid-column: 1 / -1; }
+    .window { max-width: none; }
     .right { margin-top: 48px; }
     .phone { justify-self: start; width: min(100%, 320px); }
     .legal { margin-top: 80px; }
@@ -169,7 +173,7 @@
       <a href="#work">Services</a>
       <a href="#hire">About</a>
     </nav>
-    <a class="btn btn-sm" href="mailto:bvillena0596@gmail.com?subject=Hiring%20you%20for%20our%20social%20media">Hire me</a>
+    <a class="btn btn-sm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bvillena0596@gmail.com&amp;su=Hiring%20you%20for%20our%20social%20media" target="_blank" rel="noopener">Hire me</a>
   </div>
 </header>
 
@@ -180,7 +184,7 @@
         <h1 id="hero-title">Hire a social media manager <span class="muted">who brings a whole team</span></h1>
         <p class="lede">I run your social media with seven AI specialists, and I check every post myself before it goes out.</p>
         <div class="actions">
-          <a class="btn" href="mailto:bvillena0596@gmail.com?subject=Hiring%20you%20for%20our%20social%20media">Hire me</a>
+          <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bvillena0596@gmail.com&amp;su=Hiring%20you%20for%20our%20social%20media" target="_blank" rel="noopener">Hire me</a>
           <a class="arrow" href="#work">Watch the tour</a>
         </div>
       </div>
@@ -222,7 +226,7 @@
       <div class="left">
         <h2 id="hire-title">Hire me to run your social media</h2>
         <p class="lead">I’m Brian Villena, a freelance social media manager for businesses of every kind. Tell me about your business and I’ll reply with how I’d run it.</p>
-        <a class="btn" href="mailto:bvillena0596@gmail.com?subject=Hiring%20you%20for%20our%20social%20media">Hire me</a>
+        <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bvillena0596@gmail.com&amp;su=Hiring%20you%20for%20our%20social%20media" target="_blank" rel="noopener">Hire me</a>
       </div>
       <ul class="right facts">
         <li><b>11+&nbsp;years</b> in customer service and marketing</li>
