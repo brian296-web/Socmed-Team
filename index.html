@@ -11,7 +11,7 @@
 <meta property="og:image" content="office-hero-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600..800&family=Montserrat:wght@400..600&display=swap" rel="stylesheet">
 <style>
   :root {
     /* Grounds and ink: warm neutrals, one green accent */
@@ -39,19 +39,20 @@
     --r-btn: 8px;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-    --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --serif: "Instrument Serif", Georgia, serif;
+    /* Playfair Display for headings and the wordmark, Montserrat for everything else */
+    --text: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --display: "Playfair Display", Georgia, serif;
   }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: var(--nav); }
-  body { margin: 0; background: var(--g-main); color: var(--ink); font: 400 16px/26px var(--sans); font-kerning: normal; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--g-main); color: var(--ink); font: 400 16px/27px var(--text); font-kerning: normal; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   video { display: block; max-width: 100%; }
   p { margin: 0; text-wrap: pretty; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
   /* Type scale (1440 / 390): h1 72/38, h2 48/30, lead and list 20/18, body 16, small 14, label 13 */
-  h1, h2 { margin: 0; font-family: var(--serif); font-weight: 400; text-wrap: balance; }
-  h2 { font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; }
+  h1, h2 { margin: 0; font-family: var(--display); font-weight: 700; text-wrap: balance; }
+  h2 { font-size: 38px; line-height: 1.18; letter-spacing: -0.01em; }
   .muted { color: var(--ink-3); }
   ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
@@ -63,21 +64,20 @@
   .right { grid-column: 7 / span 6; }
 
   /* Buttons: one filled style, one arrow link */
-  .btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: var(--r-btn); background: var(--accent); color: #fff; font: 500 15px/1 var(--sans); text-decoration: none; transition: background-color 160ms var(--ease), transform 120ms var(--ease); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: var(--r-btn); background: var(--accent); color: #fff; font: 600 15px/1 var(--text); text-decoration: none; transition: background-color 160ms var(--ease), transform 120ms var(--ease); }
   .btn:hover { background: var(--accent-hover); }
   .btn:active { transform: scale(0.98); }
   .btn-sm { height: 40px; padding: 0 18px; }
   @media (pointer: coarse) { .btn-sm { height: 44px; } }
-  .arrow { display: inline-flex; align-items: center; gap: 8px; height: 48px; font: 500 15px/1 var(--sans); color: var(--ink); text-decoration: none; }
+  .arrow { display: inline-flex; align-items: center; gap: 8px; height: 48px; font: 600 15px/1 var(--text); color: var(--ink); text-decoration: none; }
   .arrow::after { content: "→"; transition: transform 160ms var(--ease); }
   .arrow:hover::after { transform: translateX(3px); }
 
   /* Nav: fixed, opaque, hairline */
   header.top { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--nav); background: var(--g-main); border-bottom: 1px solid var(--line); }
   .top .wrap { display: flex; align-items: center; gap: 32px; height: 100%; }
-  .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; text-decoration: none; }
-  .brand i { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
-  nav.links { display: flex; gap: 32px; margin-left: auto; font-size: 15px; font-weight: 500; }
+  .brand { font: 700 21px/1 var(--display); letter-spacing: -0.01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  nav.links { display: flex; gap: 32px; margin-left: auto; font: 500 15px/1 var(--text); }
   nav.links a { color: var(--ink-2); text-decoration: none; transition: color 160ms var(--ease); }
   nav.links a:hover { color: var(--ink); }
 
@@ -88,7 +88,7 @@
   /* Hero */
   .hero { height: 100svh; padding: var(--nav) 0 0; display: flex; align-items: center; }
   .hero > .wrap { align-items: center; }
-  .hero h1 { font-size: clamp(38px, calc((100vw - 184px) / 17.6), 72px); line-height: 1.02; letter-spacing: -0.035em; }
+  .hero h1 { font-size: clamp(30px, calc((100vw - 184px) / 26), 47px); line-height: 1.12; letter-spacing: -0.015em; }
   .hero h1 .muted { display: block; }
   .hero .lede { margin-top: 24px; font-size: 20px; line-height: 30px; color: var(--ink-2); max-width: 30rem; }
   .hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 40px; }
@@ -97,7 +97,7 @@
   @keyframes enter { from { opacity: 0; transform: translateY(10px); } }
 
   .window { margin: 0; background: var(--night); border: 1px solid var(--night-line); border-radius: var(--r-lg); padding: 4px; }
-  .window-bar { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; color: var(--on-night-2); font-size: 13px; line-height: 16px; }
+  .window-bar { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; color: var(--on-night-2); font: 400 13px/16px var(--text); }
   .window-bar .lights { display: flex; gap: 6px; }
   .window-bar .lights i { width: 10px; height: 10px; border-radius: 50%; background: var(--night-line); }
   .window-bar .title { flex: 1; }
@@ -109,30 +109,30 @@
   /* What I do: text left, tour video right */
   .duties { list-style: none; margin: 48px 0 0; padding: 0; border-top: 1px solid var(--line); }
   .duties li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 20px; line-height: 28px; }
-  .duties span { font-size: 14px; color: var(--ink-3); white-space: nowrap; }
+  .duties span { font: 400 13px/1 var(--text); color: var(--ink-3); white-space: nowrap; }
   .phone { margin: 0; justify-self: end; width: 340px; }
   .phone-frame { background: var(--night); border-radius: 40px; padding: 10px; }
   .phone video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 30px; background: #000; }
-  .phone figcaption { margin-top: 12px; text-align: center; font-size: 13px; color: var(--ink-3); }
+  .phone figcaption { margin-top: 12px; text-align: center; font: 400 13px/20px var(--text); color: var(--ink-3); }
 
   /* Closing and footer are one section */
-  .closing { display: flex; flex-direction: column; padding-bottom: 40px; }
+  .closing { height: auto; display: flex; flex-direction: column; padding-bottom: 40px; }
   .closing .lead { margin-top: 24px; font-size: 20px; line-height: 30px; color: var(--ink-2); max-width: 30rem; }
   .closing .btn { margin-top: 40px; }
   .facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .facts li { padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 20px; line-height: 30px; color: var(--ink-2); }
-  .facts b { color: var(--ink); font-weight: 500; }
-  .signoff { margin-top: auto; padding-top: 64px; font: 400 clamp(40px, 13.3vw, 198px)/0.9 var(--serif); letter-spacing: -0.035em; color: var(--ink); white-space: nowrap; }
-  .legal { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--ink-3); }
+  .facts b { color: var(--ink); font-weight: 600; }
+  .legal { margin-top: 128px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 400 13px/20px var(--text); color: var(--ink-3); }
 
   /* Tablet: splits stack, text first */
   @media (max-width: 1023px) {
     section, .hero { height: auto; }
     .hero { padding: calc(var(--nav) + 64px) 0 var(--padb); }
+    .hero h1 { font-size: clamp(28px, calc((100vw - 160px) / 13.2), 47px); }
     .left, .right { grid-column: 1 / -1; }
     .right { margin-top: 48px; }
     .phone { justify-self: start; width: min(100%, 320px); }
-    .signoff { padding-top: 96px; }
+    .legal { margin-top: 80px; }
   }
   @media (max-width: 767px) {
     nav.links { display: none; }
@@ -140,10 +140,11 @@
   }
   @media (max-width: 639px) {
     :root { --nav: 56px; --gut: 24px; --padt: 96px; --padb: 48px; --col-gap: 12px; }
+    .brand { font-size: 18px; }
     .hero { padding-top: calc(var(--nav) + 48px); }
     .hero .lede, .closing .lead { font-size: 18px; line-height: 28px; }
-    .hero h1 { font-size: 36px; }
-    h2 { font-size: 30px; }
+    .hero h1 { font-size: 28px; }
+    h2 { font-size: 26px; }
     .duties { margin-top: 32px; }
     .duties li { flex-direction: column; align-items: start; gap: 2px; font-size: 18px; line-height: 26px; }
     .facts li { font-size: 18px; line-height: 28px; }
@@ -163,7 +164,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><i aria-hidden="true"></i>AI Social Media Team</a>
+    <a class="brand" href="#">AI Social Media Team</a>
     <nav class="links" aria-label="Sections">
       <a href="#work">Services</a>
       <a href="#hire">About</a>
@@ -229,7 +230,6 @@
         <li><b>Seven AI specialists</b> do the research and the volume, I do the judgment</li>
       </ul>
     </div>
-    <p class="wrap signoff" aria-hidden="true">AI Social Media Team</p>
     <div class="wrap legal">
       <span>© 2026 Brian Villena</span>
       <span>Social media manager</span>
