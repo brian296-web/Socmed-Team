@@ -89,7 +89,7 @@
   /* Hero */
   .hero { height: 100svh; padding: var(--nav) 0 0; display: flex; align-items: center; }
   .hero > .wrap { align-items: center; }
-  .hero h1 { font-size: clamp(30px, calc((100vw - 184px) / 26), 47px); line-height: 1.12; letter-spacing: -0.015em; }
+  .hero h1 { font-size: clamp(30px, calc(100cqi / 11.4), 47px); line-height: 1.12; letter-spacing: -0.015em; }
   .hero h1 .muted { display: block; }
   .hero .lede { margin-top: 24px; font-size: clamp(17px, 0.9rem + 0.3vw, 19px); line-height: 1.6; color: var(--ink-2); max-width: 30rem; }
   .hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 40px; }
@@ -98,7 +98,13 @@
   @keyframes enter { from { opacity: 0; transform: translateY(10px); } }
 
   /* The office window never grows taller than the screen leaves room for */
-  .window { margin: 0; justify-self: end; width: 100%; max-width: calc((100svh - var(--nav) - 140px) * 1.52 + 8px); background: var(--night); border: 1px solid var(--night-line); border-radius: var(--r-lg); padding: 4px; }
+  /* Hero: office video on the left, text on the right */
+  /* The video takes 7 of 12 columns; the headline sizes itself from the text column's width */
+  .hero .left { grid-column: 8 / span 5; grid-row: 1; container-type: inline-size; }
+  .hero .window { grid-column: 1 / span 7; grid-row: 1; justify-self: start; }
+  /* Extra room between the office video and the headline */
+  @media (min-width: 1024px) { .hero .window { width: calc(100% - clamp(24px, 4vw, 56px)); } }
+  .window { margin: 0; width: 100%; max-width: calc((100svh - var(--nav) - 140px) * 1.52 + 8px); background: var(--night); border: 1px solid var(--night-line); border-radius: var(--r-lg); padding: 4px; }
   .window-bar { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; color: var(--on-night-2); font: 400 13px/16px var(--text); }
   .window-bar .lights { display: flex; gap: 6px; }
   .window-bar .lights i { width: 10px; height: 10px; border-radius: 50%; background: var(--night-line); }
@@ -113,7 +119,8 @@
   .duties li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: clamp(10px, 1.6svh, 14px) 0; border-bottom: 1px solid var(--line); font-size: clamp(16px, 0.85rem + 0.25vw, 18px); line-height: 1.5; }
   .duties span { font: 400 13px/1 var(--text); color: var(--ink-3); white-space: nowrap; }
   /* The tour phone is sized from the screen height so it never runs past the bottom */
-  .phone { margin: 0; justify-self: end; width: clamp(220px, calc((100svh - var(--padt) - var(--padb) - 64px) * 9 / 16 + 20px), 320px); }
+  /* The tour phone sits at the start of the right column, close to the services list */
+  .phone { margin: 0 0 0 clamp(48px, 7vw, 112px); justify-self: start; width: min(100%, clamp(220px, calc((100svh - var(--padt) - var(--padb) - 64px) * 9 / 16 + 20px), 320px)); }
   .phone-frame { background: var(--night); border-radius: 40px; padding: 10px; }
   .phone video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 30px; background: #000; }
   .phone figcaption { margin-top: 12px; text-align: center; font: 400 13px/20px var(--text); color: var(--ink-3); }
@@ -132,10 +139,10 @@
     section, .hero { height: auto; }
     .hero { padding: calc(var(--nav) + 64px) 0 var(--padb); }
     .hero h1 { font-size: clamp(28px, calc((100vw - 160px) / 13.2), 47px); }
-    .left, .right { grid-column: 1 / -1; }
+    .left, .right, .hero .left, .hero .window { grid-column: 1 / -1; grid-row: auto; }
     .window { max-width: none; }
     .right { margin-top: 48px; }
-    .phone { justify-self: start; width: min(100%, 320px); }
+    .phone { justify-self: start; margin-left: 0; width: min(100%, 320px); }
     .legal { margin-top: 80px; }
   }
   @media (max-width: 767px) {
@@ -154,8 +161,14 @@
     .facts li { font-size: 18px; line-height: 28px; }
     .phone { justify-self: center; }
   }
+  /* Slide-in: content moves in from the left to its place, on load and as each section scrolls into view.
+     Only hidden when the script runs, so the page still reads without JavaScript. */
+  html.js .reveal { opacity: 0; transform: translateX(-40px); transition: opacity 700ms var(--ease) var(--d, 0ms), transform 800ms var(--ease) var(--d, 0ms); }
+  html.js .reveal.in { opacity: 1; transform: none; }
+
   @keyframes fade { from { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
+    html.js .reveal { transform: none; transition: opacity 400ms var(--ease) var(--d, 0ms); }
     .enter { animation-name: fade; }
     .status::before { animation: none; }
     .btn:active { transform: none; }
@@ -163,6 +176,7 @@
     html { scroll-behavior: auto; }
   }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -180,7 +194,7 @@
 <main>
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap grid">
-      <div class="left enter">
+      <div class="left">
         <h1 id="hero-title">Hire a social media manager <span class="muted">who brings a whole team</span></h1>
         <p class="lede">I run your social media with seven AI specialists, and I check every post myself before it goes out.</p>
         <div class="actions">
@@ -226,7 +240,7 @@
       <div class="left">
         <h2 id="hire-title">Hire me to run your social media</h2>
         <p class="lead">I’m Brian Villena, a freelance social media manager for businesses of every kind. Tell me about your business and I’ll reply with how I’d run it.</p>
-        <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bvillena0596@gmail.com&amp;su=Hiring%20you%20for%20our%20social%20media" target="_blank" rel="noopener">Hire me</a>
+        <div class="cta"><a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bvillena0596@gmail.com&amp;su=Hiring%20you%20for%20our%20social%20media" target="_blank" rel="noopener">Hire me</a></div>
       </div>
       <ul class="right facts">
         <li><b>11+&nbsp;years</b> in customer service and marketing</li>
@@ -242,6 +256,32 @@
 </main>
 
 <script>
+  // Slide each block in from the left as it enters the screen, staggered within its section
+  (function () {
+    var groups = [
+      ['.hero h1', '.hero .lede', '.hero .actions'],
+      ['#work h2', '#work .duties li', '#work .phone'],
+      ['#hire h2', '#hire .lead', '#hire .cta', '#hire .facts li']
+    ];
+    var items = [];
+    groups.forEach(function (sels) {
+      var i = 0;
+      sels.forEach(function (sel) {
+        document.querySelectorAll(sel).forEach(function (el) {
+          el.classList.add('reveal');
+          el.style.setProperty('--d', Math.min(i, 7) * 80 + 'ms');
+          items.push(el); i++;
+        });
+      });
+    });
+    if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    // Wait a frame so the starting position paints first and the slide is visible on load
+    requestAnimationFrame(function () { items.forEach(function (el) { io.observe(el); }); });
+  })();
+
   (function () {
     var v = document.getElementById('officeLoop');
     if (!v) return;
