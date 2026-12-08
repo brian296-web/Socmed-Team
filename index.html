@@ -32,8 +32,9 @@
     --nav: 72px;
     --gut: 80px;
     /* Section padding shrinks on short screens so each section still fits one screen */
-    --padt: clamp(80px, 12svh, 120px);
-    --padb: clamp(40px, 7svh, 72px);
+    /* One spacing rhythm: the same padding above and below every section */
+    --padt: clamp(64px, 7vw, 96px);
+    --padb: clamp(64px, 7vw, 96px);
     --col-gap: 24px;
     --r-lg: 20px;
     --r-md: 12px;
@@ -83,11 +84,12 @@
   nav.links a:hover { color: var(--ink); }
 
   /* Sections are one screen each, content top-aligned */
-  section { height: 100svh; min-height: fit-content; padding: var(--padt) 0 var(--padb); }
+  /* Sections fit their content (no more full-screen sections with empty bands) */
+  section { padding: var(--padt) 0 var(--padb); }
   .alt { background: var(--g-alt); }
 
   /* Hero */
-  .hero { height: 100svh; padding: var(--nav) 0 0; display: flex; align-items: center; }
+  .hero { padding: calc(var(--nav) + var(--padt)) 0 var(--padb); }
   .hero > .wrap { align-items: center; }
   .hero h1 { font-size: clamp(30px, calc(100cqi / 13.1), 47px); line-height: 1.12; letter-spacing: -0.015em; }
   .hero h1 .muted { display: block; }
@@ -137,7 +139,6 @@
   .reel { grid-column: 7 / span 6; justify-self: start; margin: 0 0 0 clamp(64px, 9vw, 160px); width: min(100%, clamp(220px, calc((100svh - var(--padt) - var(--padb) - 64px) * 9 / 16 + 20px), 320px)); }
 
   /* Results: big numbers that count up when the section scrolls into view */
-  #results { height: auto; }
   .counters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); margin: 40px 0 0; padding: 0; list-style: none; }
   .counter { border-top: 2px solid var(--accent); padding-top: 24px; }
   .counter b { display: block; font: 700 clamp(48px, 2rem + 3.4vw, 88px)/1 var(--display); letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
@@ -145,24 +146,22 @@
   .counter .from { margin-top: 4px; font: 400 15px/1.5 var(--text); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
   /* Closing and footer are one section */
-  .closing { height: auto; display: flex; flex-direction: column; padding-bottom: 40px; }
+  .closing { display: flex; flex-direction: column; padding-bottom: 40px; }
   .closing .lead { margin-top: 24px; font-size: clamp(17px, 0.9rem + 0.3vw, 19px); line-height: 1.6; color: var(--ink-2); max-width: 30rem; }
   .closing .btn { margin-top: 40px; }
   .facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .facts li { padding: 18px 0; border-bottom: 1px solid var(--line); font-size: clamp(16px, 0.85rem + 0.25vw, 18px); line-height: 1.6; color: var(--ink-2); }
   .facts b { color: var(--ink); font-weight: 600; }
-  .legal { margin-top: 128px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 400 13px/20px var(--text); color: var(--ink-3); }
+  .legal { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 400 13px/20px var(--text); color: var(--ink-3); }
 
   /* Tablet: splits stack, text first */
   @media (max-width: 1023px) {
-    section, .hero { height: auto; }
-    .hero { padding: calc(var(--nav) + 64px) 0 var(--padb); }
     .hero h1 { font-size: clamp(28px, calc((100vw - 160px) / 13.2), 47px); }
     .left, .right, .hero .left, .hero .window, #work .left, #work .phone { grid-column: 1 / -1; grid-row: auto; }
     .window { max-width: none; }
     .right { margin-top: 48px; }
     #work .phone { justify-self: start; margin: 0; width: min(100%, 320px); }
-    .legal { margin-top: 80px; }
+    .legal { margin-top: 56px; }
     .reel { grid-column: 1 / -1; margin: 48px 0 0; width: min(100%, 320px); }
     .counters { grid-template-columns: 1fr; row-gap: 40px; }
   }
@@ -171,9 +170,9 @@
     .top .btn { margin-left: auto; }
   }
   @media (max-width: 639px) {
-    :root { --nav: 56px; --gut: 24px; --padt: 96px; --padb: 48px; --col-gap: 12px; }
+    :root { --nav: 56px; --gut: 24px; --padt: 56px; --padb: 56px; --col-gap: 12px; }
     .brand { font-size: 18px; }
-    .hero { padding-top: calc(var(--nav) + 48px); }
+    .hero { padding-top: calc(var(--nav) + 40px); }
     .hero .lede, .closing .lead { font-size: 18px; line-height: 28px; }
     .hero h1 { font-size: 28px; }
     h2 { font-size: 26px; }
@@ -296,7 +295,7 @@
         <li class="counter">
           <b data-to="16" data-fmt="int" data-suffix="×">16×</b>
           <p class="what">More monthly views</p>
-          <p class="from">15k → 240k</p>
+          <p class="from">Than when we started</p>
         </li>
       </ul>
     </div>
