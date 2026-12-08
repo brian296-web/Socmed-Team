@@ -136,8 +136,16 @@
   #edits .intro { margin-top: 20px; max-width: 30rem; font-size: clamp(16px, 0.85rem + 0.25vw, 18px); line-height: 1.6; color: var(--ink-2); }
   .reel { grid-column: 7 / span 6; justify-self: start; margin: 0 0 0 clamp(64px, 9vw, 160px); width: min(100%, clamp(220px, calc((100svh - var(--padt) - var(--padb) - 64px) * 9 / 16 + 20px), 320px)); }
 
+  /* Results: big numbers that count up when the section scrolls into view */
+  #results { height: auto; }
+  .counters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); margin: 40px 0 0; padding: 0; list-style: none; }
+  .counter { border-top: 2px solid var(--accent); padding-top: 24px; }
+  .counter b { display: block; font: 700 clamp(48px, 2rem + 3.4vw, 88px)/1 var(--display); letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .counter .what { margin-top: 16px; font: 600 17px/1.4 var(--text); color: var(--ink); }
+  .counter .from { margin-top: 4px; font: 400 15px/1.5 var(--text); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
   /* Closing and footer are one section */
-  .closing { height: auto; display: flex; flex-direction: column; padding-bottom: 40px; background: var(--g-alt); }
+  .closing { height: auto; display: flex; flex-direction: column; padding-bottom: 40px; }
   .closing .lead { margin-top: 24px; font-size: clamp(17px, 0.9rem + 0.3vw, 19px); line-height: 1.6; color: var(--ink-2); max-width: 30rem; }
   .closing .btn { margin-top: 40px; }
   .facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -156,6 +164,7 @@
     #work .phone { justify-self: start; margin: 0; width: min(100%, 320px); }
     .legal { margin-top: 80px; }
     .reel { grid-column: 1 / -1; margin: 48px 0 0; width: min(100%, 320px); }
+    .counters { grid-template-columns: 1fr; row-gap: 40px; }
   }
   @media (max-width: 767px) {
     nav.links { display: none; }
@@ -198,6 +207,7 @@
     <nav class="links" aria-label="Sections">
       <a href="#work">Services</a>
       <a href="#edits">Video edits</a>
+      <a href="#results">Results</a>
       <a href="#hire">About</a>
     </nav>
     <a class="btn btn-sm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bvillena0596@gmail.com&amp;su=Hiring%20you%20for%20our%20social%20media" target="_blank" rel="noopener">Hire me</a>
@@ -269,6 +279,29 @@
     </div>
   </section>
 
+  <section id="results" class="alt" aria-labelledby="results-title">
+    <div class="wrap">
+      <h2 id="results-title">Results</h2>
+      <ul class="counters">
+        <li class="counter">
+          <b data-to="36700" data-fmt="k" data-plus="1">36.7k+</b>
+          <p class="what">Followers</p>
+          <p class="from">0 → 4,500+ → 36.7k+</p>
+        </li>
+        <li class="counter">
+          <b data-to="240000" data-fmt="k" data-plus="1">240k+</b>
+          <p class="what">Monthly views and reach</p>
+          <p class="from">Up from 15k</p>
+        </li>
+        <li class="counter">
+          <b data-to="16" data-fmt="int" data-suffix="×">16×</b>
+          <p class="what">More monthly views</p>
+          <p class="from">15k → 240k</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section id="hire" class="closing" aria-labelledby="hire-title">
     <div class="wrap grid">
       <div class="left">
@@ -296,6 +329,7 @@
       ['.hero h1', '.hero .lede', '.hero .actions'],
       ['#work .phone', '#work h2', '#work .duties li'],
       ['#edits .reel', '#edits h2', '#edits .intro', '#edits .duties li'],
+      ['#results h2', '#results .counter'],
       ['#hire h2', '#hire .lead', '#hire .cta', '#hire .facts li']
     ];
     var items = [];
@@ -319,6 +353,42 @@
     }, { threshold: [0, 0.15], rootMargin: '0px 0px -5% 0px' });
     // Start a moment after load so the hero's fade-in is visible as the page appears
     setTimeout(function () { items.forEach(function (el) { io.observe(el); }); }, 60);
+  })();
+
+  // Results: count the numbers up each time the section comes into view
+  (function () {
+    var charts = document.querySelector('.counters');
+    if (!charts) return;
+    var labels = [].slice.call(charts.querySelectorAll('b[data-to]'));
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function fmt(n, el) {
+      var tail = (el.dataset.plus ? '+' : '') + (el.dataset.suffix || '');
+      if (el.dataset.fmt === 'k') return (n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : Math.round(n)) + tail;
+      return Math.round(n).toLocaleString('en-US') + tail;
+    }
+    function finalText() { labels.forEach(function (el) { el.textContent = fmt(+el.dataset.to, el); }); }
+    // Each run gets an id; a newer run stops any older one so two counts never fight
+    var run = 0;
+    function count() {
+      var id = ++run, start = performance.now(), dur = 3000;
+      function step(t) {
+        if (id !== run) return;
+        var p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
+        labels.forEach(function (el) { el.textContent = fmt(+el.dataset.to * e, el); });
+        if (p < 1) requestAnimationFrame(step); else finalText();
+      }
+      requestAnimationFrame(step);
+      // Safety net: always land on the exact numbers, even if the browser pauses animation frames
+      setTimeout(function () { if (id === run) finalText(); }, dur + 250);
+    }
+    if (reduce || !('IntersectionObserver' in window)) { charts.classList.add('play'); finalText(); return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && e.intersectionRatio >= 0.3) {
+          if (!charts.classList.contains('play')) { charts.classList.add('play'); count(); }
+        } else if (!e.isIntersecting) { charts.classList.remove('play'); }
+      });
+    }, { threshold: [0, 0.3] }).observe(charts);
   })();
 
   // Only one video with sound plays at a time: starting one pauses the others (the muted office loop is left alone)
