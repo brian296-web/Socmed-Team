@@ -125,14 +125,19 @@
   #work .phone { grid-column: 1 / span 6; grid-row: 1; }
   .phone { margin: 0 clamp(64px, 9vw, 160px) 0 0; justify-self: end; width: min(100%, clamp(220px, calc((100svh - var(--padt) - var(--padb) - 64px) * 9 / 16 + 20px), 320px)); }
   .phone-frame { background: var(--night); border-radius: 40px; padding: 10px; }
-  .phone video { width: 100%; aspect-ratio: 9 / 16; object-fit: contain; border-radius: 30px; background: #000; }
+  .phone video, .reel video { width: 100%; aspect-ratio: 9 / 16; object-fit: contain; border-radius: 30px; background: #000; }
   /* Full screen: show the whole 9:16 video centred instead of cropping it to fill a wide screen */
-  .phone video:fullscreen { object-fit: contain; aspect-ratio: auto; border-radius: 0; background: #000; }
-  .phone video:-webkit-full-screen { object-fit: contain; aspect-ratio: auto; border-radius: 0; background: #000; }
-  .phone figcaption { margin-top: 12px; text-align: center; font: 400 13px/20px var(--text); color: var(--ink-3); }
+  .phone video:fullscreen, .reel video:fullscreen { object-fit: contain; aspect-ratio: auto; border-radius: 0; background: #000; }
+  .phone video:-webkit-full-screen, .reel video:-webkit-full-screen { object-fit: contain; aspect-ratio: auto; border-radius: 0; background: #000; }
+  .phone figcaption, .reel figcaption { margin-top: 12px; text-align: center; font: 400 13px/20px var(--text); color: var(--ink-3); }
+
+  /* Video edits: one short demo reel in a phone frame, text on the left */
+  #edits .grid { align-items: center; }
+  #edits .intro { margin-top: 20px; max-width: 30rem; font-size: clamp(16px, 0.85rem + 0.25vw, 18px); line-height: 1.6; color: var(--ink-2); }
+  .reel { grid-column: 7 / span 6; justify-self: start; margin: 0 0 0 clamp(64px, 9vw, 160px); width: min(100%, clamp(220px, calc((100svh - var(--padt) - var(--padb) - 64px) * 9 / 16 + 20px), 320px)); }
 
   /* Closing and footer are one section */
-  .closing { height: auto; display: flex; flex-direction: column; padding-bottom: 40px; }
+  .closing { height: auto; display: flex; flex-direction: column; padding-bottom: 40px; background: var(--g-alt); }
   .closing .lead { margin-top: 24px; font-size: clamp(17px, 0.9rem + 0.3vw, 19px); line-height: 1.6; color: var(--ink-2); max-width: 30rem; }
   .closing .btn { margin-top: 40px; }
   .facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -150,6 +155,7 @@
     .right { margin-top: 48px; }
     #work .phone { justify-self: start; margin: 0; width: min(100%, 320px); }
     .legal { margin-top: 80px; }
+    .reel { grid-column: 1 / -1; margin: 48px 0 0; width: min(100%, 320px); }
   }
   @media (max-width: 767px) {
     nav.links { display: none; }
@@ -165,7 +171,7 @@
     .duties { margin-top: 32px; }
     .duties li { flex-direction: column; align-items: start; gap: 2px; font-size: 18px; line-height: 26px; }
     .facts li { font-size: 18px; line-height: 28px; }
-    #work .phone { justify-self: center; }
+    #work .phone, .reel { justify-self: center; }
   }
   /* Fade-in: content fades in on load and as each section scrolls into view.
      Only hidden when the script runs, so the page still reads without JavaScript. */
@@ -188,9 +194,10 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#">AI Social Media Team</a>
+    <a class="brand" href="#">Brian Villena</a>
     <nav class="links" aria-label="Sections">
       <a href="#work">Services</a>
+      <a href="#edits">Video edits</a>
       <a href="#hire">About</a>
     </nav>
     <a class="btn btn-sm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bvillena0596@gmail.com&amp;su=Hiring%20you%20for%20our%20social%20media" target="_blank" rel="noopener">Hire me</a>
@@ -241,6 +248,27 @@
     </div>
   </section>
 
+  <section id="edits" aria-labelledby="edits-title">
+    <div class="wrap grid">
+      <div class="left">
+        <h2 id="edits-title">Video edits</h2>
+        <p class="intro">A short demo reel of my recent edits: captions, cuts, B-roll and animated ads, made for Reels, TikTok and Shorts.</p>
+        <ul class="duties">
+          <li>Kinetic text edit</li>
+          <li>Podcast captions and B-roll</li>
+          <li>AI spokesperson ad</li>
+          <li>Animated music video ad</li>
+        </ul>
+      </div>
+      <figure class="reel">
+        <div class="phone-frame">
+          <video src="edits-demo-reel.mp4" poster="edits-demo-reel-poster.jpg" controls playsinline preload="metadata" aria-label="27-second demo reel of video edits"></video>
+        </div>
+        <figcaption>27-second demo reel</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section id="hire" class="closing" aria-labelledby="hire-title">
     <div class="wrap grid">
       <div class="left">
@@ -267,6 +295,7 @@
     var groups = [
       ['.hero h1', '.hero .lede', '.hero .actions'],
       ['#work .phone', '#work h2', '#work .duties li'],
+      ['#edits .reel', '#edits h2', '#edits .intro', '#edits .duties li'],
       ['#hire h2', '#hire .lead', '#hire .cta', '#hire .facts li']
     ];
     var items = [];
@@ -291,6 +320,13 @@
     // Start a moment after load so the hero's fade-in is visible as the page appears
     setTimeout(function () { items.forEach(function (el) { io.observe(el); }); }, 60);
   })();
+
+  // Only one video with sound plays at a time: starting one pauses the others (the muted office loop is left alone)
+  document.addEventListener('play', function (e) {
+    var t = e.target;
+    if (t.tagName !== 'VIDEO' || t.muted) return;
+    document.querySelectorAll('video[controls]').forEach(function (v) { if (v !== t && !v.paused) v.pause(); });
+  }, true);
 
   (function () {
     var v = document.getElementById('officeLoop');
